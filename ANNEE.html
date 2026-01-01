@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonne Année 2026 - Youth Technology House</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- Styles globaux --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+    body { background: #0b0f3a; color: #fff; overflow-x: hidden; }
+
+    /* --- Header et message principal --- */
+    header {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    header img {
+      width: 150px;
+      display: block;
+      margin: 0 auto 20px auto;
+      animation: fadeInLogo 2s ease forwards;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #ffd700;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    header p {
+      font-size: 1.5rem;
+      margin-top: 10px;
+      animation: fadeIn 3s ease forwards;
+    }
+
+    /* --- Formulaire --- */
+    .form-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    .form-container input, .form-container textarea, .form-container button {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .form-container button {
+      background: #ffd700;
+      color: #0b0f3a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover {
+      background: #fff;
+    }
+
+    /* --- Message de remerciement --- */
+    .thank-you {
+      display: none;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #00ff99;
+      margin-top: 20px;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-20px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInLogo {
+      0% { opacity: 0; transform: scale(0.5);}
+      100% { opacity: 1; transform: scale(1);}
+    }
+
+    /* --- Particules / confettis --- */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+    <audio id="startupSound">
+        <source src="startup.mp3" type="audio/mpeg">
+    </audio>
+
+  <!-- Particules animées -->
+  <canvas id="particles"></canvas>
+
+  <!-- Header avec logo -->
+  <header>
+    <img src="logo.jpg" alt="Logo Youth Technology House">
+    <h1>Bonne Année 2026 !</h1>
+    <p>Youth Technology House vous souhaite une année pleine d’innovation et de réussite 🎉</p>
+  </header>
+
+  <!-- Formulaire interactif -->
+  <div class="form-container">
+    <input type="text" id="name" placeholder="Votre nom" required>
+    <input type="text" id="phone" placeholder="Votre numéro" required>
+    <textarea id="idea" rows="4" placeholder="Proposez votre idée/projet pour Youth Technology House" required></textarea>
+    <button onclick="submitForm()">Envoyer ma proposition</button>
+    <div class="thank-you" id="thankYouMessage">Merci ! Votre idée a été reçue 🎊</div>
+  </div>
+
+  <!-- Musique de fond -->
+  <audio id="bgMusic" loop>
+    <source src="musique.mp3" type="audio/mpeg">
+    Votre navigateur ne supporte pas la lecture audio.
+  </audio>
+  <button onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; padding:10px 20px; border-radius:10px; border:none; background:#ffd700; color:#0b0f3a; cursor:pointer;">🎵 Musique</button>
+
+  <script>
+    // --- Gestion formulaire ---
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const idea = document.getElementById('idea').value;
+
+      if(name && phone && idea) {
+        document.getElementById('thankYouMessage').style.display = 'block';
+        document.getElementById('name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('idea').value = '';
+        launchConfetti();
+      } else {
+        alert("Veuillez remplir tous les champs !");
+      }
+    }
+
+    // --- Musique ---
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if(music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    // --- Confettis simples ---
+    function launchConfetti() {
+      for(let i=0; i<100; i++){
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.top = '0px';
+        confetti.style.left = `${Math.random()*window.innerWidth}px`;
+        confetti.style.borderRadius = '50%';
+        confetti.style.zIndex = '999';
+        document.body.appendChild(confetti);
+
+        let fall = setInterval(() => {
+          confetti.style.top = parseInt(confetti.style.top) + 5 + 'px';
+          if(parseInt(confetti.style.top) > window.innerHeight) {
+            confetti.remove();
+            clearInterval(fall);
+          }
+        }, 20);
+      }
+    }
+
+    // --- Particules de fond ---
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    for(let i=0; i<100; i++){
+      particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2 + 1,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // --- Ajustement responsive ---
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
